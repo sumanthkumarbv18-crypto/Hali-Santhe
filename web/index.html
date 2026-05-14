@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Halli-Santhe Digital | Rural Marketplace</title>
+    <meta name="description" content="Halli-Santhe Digital - Connecting rural artisans with buyers. Browse traditional handicrafts, pottery, organic products from Karnataka villages.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <div class="splash-icon">🏪</div>
+                <h1 class="splash-title">Halli-Santhe</h1>
+                <p class="splash-subtitle">Digital Retail Marketplace</p>
+            </div>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+            <p class="splash-tagline">Connecting Villages to the World</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Browse Screen -->
+        <div id="browseScreen" class="screen active">
+            <header class="app-header">
+                <div class="header-top">
+                    <h1 class="app-title">Halli-Santhe Digital</h1>
+                    <span class="header-badge">🇮🇳</span>
+                </div>
+                <div class="search-container">
+                    <span class="material-icons-round search-icon">search</span>
+                    <input type="text" id="searchInput" placeholder="Search traditional products..." class="search-input">
+                    <button id="searchClear" class="search-clear hidden">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="categories-section">
+                    <h3 class="section-label">Categories</h3>
+                    <div class="chip-scroll">
+                        <div class="chip-group" id="chipGroup">
+                            <button class="chip active" data-category="All">All</button>
+                            <button class="chip" data-category="Handicrafts">Handicrafts</button>
+                            <button class="chip" data-category="Pottery">Pottery</button>
+                            <button class="chip" data-category="Toys">Toys</button>
+                            <button class="chip" data-category="Clothes">Clothes</button>
+                            <button class="chip" data-category="Food Items">Food Items</button>
+                            <button class="chip" data-category="Organic">Organic</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="product-grid-container">
+                <div id="productGrid" class="product-grid"></div>
+                <div id="emptyState" class="empty-state hidden">
+                    <span class="material-icons-round empty-icon">storefront</span>
+                    <h3>No products found</h3>
+                    <p>Try a different search or category!</p>
+                    <button class="btn-upload-first" onclick="navigateToUpload()">
+                        <span class="material-icons-round">add_circle</span>
+                        Upload Your First Product
+                    </button>
+                </div>
+            </main>
+
+            <!-- AI Assistant FAB -->
+            <button id="fabAi" class="fab-ai" onclick="showAiAssistant()">
+                <span class="material-icons-round">smart_toy</span>
+                <span class="fab-label">AI Assistant</span>
+            </button>
+        </div>
+
+        <!-- Upload Screen -->
+        <div id="uploadScreen" class="screen">
+            <header class="upload-header">
+                <h1 class="app-title upload-title">Artisan Upload</h1>
+                <p class="upload-subtitle">Share your craft with the world</p>
+            </header>
+
+            <main class="upload-form-container">
+                <form id="uploadForm" class="upload-form">
+                    <!-- Photo Section -->
+                    <div class="photo-upload-section">
+                        <div id="photoPreview" class="photo-preview">
+                            <span class="material-icons-round photo-placeholder-icon">add_a_photo</span>
+                            <p>Tap to select product photo</p>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" hidden>
+                        <button type="button" class="btn-select-photo" onclick="document.getElementById('photoInput').click()">
+                            <span class="material-icons-round">photo_camera</span>
+                            Select Photo
+                        </button>
+                    </div>
+
+                    <!-- Product Name -->
+                    <div class="input-group">
+                        <label class="input-label" for="productName">Product Name *</label>
+                        <input type="text" id="productName" class="form-input" placeholder="e.g. Channapatna Wooden Toys" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="input-group">
+                        <label class="input-label" for="description">Description</label>
+                        <textarea id="description" class="form-input form-textarea" placeholder="Describe your product..." rows="3"></textarea>
+                        <button type="button" class="btn-ai-generate" onclick="aiGenerateDescription()">
+                            ✨ AI Generate Description
+                        </button>
+                    </div>
+
+                    <!-- Price & Stock Row -->
+                    <div class="input-row">
+                        <div class="input-group flex-1">
+                            <label class="input-label" for="price">Price (₹) *</label>
+                            <input type="number" id="price" class="form-input" placeholder="0.00" step="0.01" required>
+                        </div>
+                        <div class="input-group flex-1">
+                            <label class="input-label" for="stock">Stock</label>
+                            <input type="number" id="stock" class="form-input" placeholder="1" value="1">
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="input-group">
+                        <label class="input-label" for="category">Category *</label>
+                        <select id="category" class="form-input form-select" required>
+                            <option value="">Select category...</option>
+                            <option value="Handicrafts">Handicrafts</option>
+                            <option value="Pottery">Pottery</option>
+                            <option value="Toys">Toys</option>
+                            <option value="Clothes">Clothes</option>
+                            <option value="Food Items">Food Items</option>
+                            <option value="Organic">Organic</option>
+                        </select>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="input-group">
+                        <label class="input-label" for="phone">Contact Number</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="e.g. 9876543210">
+                    </div>
+
+                    <!-- Location -->
+                    <div class="input-group">
+                        <label class="input-label" for="location">Village / Location</label>
+                        <input type="text" id="location" class="form-input" placeholder="e.g. Channapatna, Karnataka">
+                    </div>
+
+                    <!-- Upload Button -->
+                    <button type="submit" class="btn-upload" id="btnUpload">
+                        <span class="material-icons-round">cloud_upload</span>
+                        Upload Product
+                    </button>
+                </form>
+            </main>
+        </div>
+
+        <!-- Product Detail Screen -->
+        <div id="detailScreen" class="screen">
+            <div class="detail-hero" id="detailHero">
+                <button class="btn-back" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <img id="detailImage" class="detail-image" src="" alt="Product">
+            </div>
+            <div class="detail-content">
+                <span id="detailCategory" class="detail-category-badge"></span>
+                <h1 id="detailName" class="detail-name"></h1>
+                <div class="detail-price-row">
+                    <span id="detailPrice" class="detail-price"></span>
+                    <span id="detailStock" class="detail-stock"></span>
+                </div>
+                <div class="detail-divider"></div>
+                <h3 class="detail-section-title">Description</h3>
+                <p id="detailDescription" class="detail-description"></p>
+                <h3 class="detail-section-title">Village / Location</h3>
+                <p id="detailLocation" class="detail-location">
+                    <span class="material-icons-round">location_on</span>
+                    <span id="detailLocationText"></span>
+                </p>
+                <button class="btn-contact" id="btnContact" onclick="contactSeller()">
+                    <span class="material-icons-round">chat</span>
+                    Contact Seller via WhatsApp
+                </button>
+                <button class="btn-translate" id="btnTranslate" onclick="translateToKannada()">
+                    <span class="material-icons-round">translate</span>
+                    Translate to Kannada (AI)
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-screen="browseScreen" onclick="switchScreen('browseScreen')">
+                <span class="material-icons-round">storefront</span>
+                <span class="nav-label">Browse</span>
+            </button>
+            <button class="nav-item" data-screen="uploadScreen" onclick="switchScreen('uploadScreen')">
+                <span class="material-icons-round">add_box</span>
+                <span class="nav-label">Upload</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- AI Assistant Modal -->
+    <div id="aiModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeAiModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="material-icons-round ai-modal-icon">smart_toy</span>
+                <h3>AI Assistant</h3>
+                <button class="modal-close" onclick="closeAiModal()">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-message">
+                    <p>Namaste! 🙏 I can help you find traditional handicrafts or explain how to support local artisans.</p>
+                    <p>Try asking me about:</p>
+                    <ul>
+                        <li>🎨 Types of Karnataka handicrafts</li>
+                        <li>🏺 Traditional pottery techniques</li>
+                        <li>🧵 Handloom weaving traditions</li>
+                        <li>🌿 Organic farming products</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/browseFragment">
+
+    <fragment
+        android:id="@+id/browseFragment"
+        android:name="com.mindmatrix.hallisanthe.ui.BrowseFragment"
+        android:label="Browse">
+        <action
+            android:id="@+id/action_browseFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/uploadFragment"
+        android:name="com.mindmatrix.hallisanthe.ui.UploadFragment"
+        android:label="Upload" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.mindmatrix.hallisanthe.ui.ProductDetailFragment"
+        android:label="Detail">
+        <argument
+            android:name="product"
+            app:argType="com.mindmatrix.hallisanthe.data.Product" />
+    </fragment>
+</navigation>
