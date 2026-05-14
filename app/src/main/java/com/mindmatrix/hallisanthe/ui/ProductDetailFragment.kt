@@ -2,6 +2,7 @@ package com.mindmatrix.hallisanthe.ui
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -29,7 +30,12 @@ class ProductDetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         
-        val product = arguments?.getParcelable<Product>("product") ?: return
+        val product = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            arguments?.getParcelable("product", Product::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            arguments?.getParcelable("product")
+        } ?: return
         
         setupUI(product)
     }
@@ -78,7 +84,6 @@ class ProductDetailFragment : Fragment() {
             if (i.resolveActivity(packageManager) != null) {
                 startActivity(i)
             } else {
-                // Fallback to SMS
                 val smsIntent = Intent(Intent.ACTION_VIEW).apply {
                     data = Uri.parse("sms:${product.sellerPhone}")
                     putExtra("sms_body", message)
@@ -98,7 +103,6 @@ class ProductDetailFragment : Fragment() {
     private fun translateDescription(text: String) {
         if (text.isBlank()) return
         
-        // Mock AI Translation to Kannada
         val translated = "ಇದು ಹಳ್ಳಿಯ ಅತ್ಯುತ್ತಮ ಉತ್ಪನ್ನಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ. ಇದನ್ನು ಸಾಂಪ್ರದಾಯಿಕ ಕಲೆಯ ಮೂಲಕ ತಯಾರಿಸಲಾಗಿದೆ. (AI Translated: $text)"
         binding.tvDetailDescription.text = translated
         Toast.makeText(context, "Translated to Kannada using AI", Toast.LENGTH_SHORT).show()
